@@ -1,29 +1,39 @@
-<header>
-  <div class="container">
-    <div class="d-flex flex-row justify-content-between">
-      <a class="navbar-brand my-2 d-inline-flex align-items-center" routerLink="/home">
-        <img class="lareferencia-logo" src="assets/lareferencia-dspace-theme/images/logo.png"
+<header id="main-site-header">
+  <div class="container h-100 d-flex flex-row align-items-center justify-content-between gapx-3 gapy-2" id="main-site-header-container">
+    <!-- Logo and navbar wrapper -->
+    <div id="header-left"
+      [attr.role]="(isMobile$ | async) ? 'navigation' : 'presentation'"
+      [attr.aria-label]="(isMobile$ | async) ? ('nav.main.description' | translate) : null"
+         class="h-100 flex-fill d-flex flex-row flex-nowrap justify-content-start align-items-center gapx-3 flex-grow-1">
+      <a class="d-block flex-shrink-0 my-2 my-md-0" routerLink="/home">
+        <img id="header-logo" src="assets/lareferencia-dspace-theme/images/logo.png"
              width="434" height="91" alt="LA Referencia">
       </a>
-
-      <div class="navbar navbar-light navbar-expand-md flex-shrink-0 px-0">
-        <ds-search-navbar></ds-search-navbar>
-        <div role="toolbar" [attr.aria-label]="'nav.user.description' | translate">
-          <ds-lang-switch></ds-lang-switch>
-          <ds-context-help-toggle></ds-context-help-toggle>
-          <ds-auth-nav-menu></ds-auth-nav-menu>
-          <ds-impersonate-navbar></ds-impersonate-navbar>
-        </div>
-        @if (isMobile$ | async) {
-          <div class="ps-2">
-            <button class="navbar-toggler px-0" type="button" (click)="toggleNavbar()"
-              aria-controls="collapsingNav"
-              aria-expanded="false" [attr.aria-label]="'nav.toggle' | translate">
-              <span class="fas fa-bars fa-fw toggler-icon" aria-hidden="true"></span>
-            </button>
-          </div>
-        }
+      @if ((isMobile$ | async) !== true) {
+        <nav class="navbar navbar-expand p-0 align-items-stretch align-self-stretch flex-grow-1 flex-shrink-1" id="desktop-navbar" [attr.aria-label]="'nav.main.description' | translate">
+          <ds-navbar></ds-navbar>
+        </nav>
+      }
+    </div>
+    <!-- Search bar and other menus -->
+    <div id="header-right" class="h-100 d-flex flex-row flex-nowrap flex-shrink-0 justify-content-end align-items-center gapx-1 ms-auto">
+      <ds-search-navbar></ds-search-navbar>
+      <div role="toolbar" [attr.aria-label]="'nav.user.description' | translate"
+           class="h-100 d-flex flex-row flex-nowrap align-items-center gapx-1">
+        <ds-lang-switch></ds-lang-switch>
+        <ds-context-help-toggle></ds-context-help-toggle>
+        <ds-impersonate-navbar></ds-impersonate-navbar>
+        <ds-auth-nav-menu></ds-auth-nav-menu>
       </div>
+
+      @if ((isMobile$ | async)) {
+        <div id="mobile-navbar-toggler" class="d-block d-lg-none ms-3">
+          <button id="navbar-toggler" class="btn btn-transparent" type="button" (click)="toggleNavbar()"
+            [attr.aria-label]="'nav.toggle' | translate" aria-controls="collapsible-mobile-navbar" [attr.aria-expanded]="(isNavBarCollapsed$ | async) !== true">
+            <span class="fas fa-bars fa-fw fa-xl toggler-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      }
     </div>
   </div>
 </header>

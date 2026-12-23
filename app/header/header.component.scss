@@ -1,6 +1,33 @@
-@import '../../../../app/header/header.component.scss';
+:host {
+  #main-site-header {
+    min-height: var(--ds-header-height);
 
-:host .navbar-brand .lareferencia-logo {
-  width: min(11rem, 37vw);
-  height: auto;
+    @include media-breakpoint-up(md) {
+      height: var(--ds-header-height);
+    }
+
+    background-color: var(--ds-header-bg);
+
+    &-container {
+      min-height: var(--ds-header-height);
+    }
+  }
+
+  img#header-logo {
+    width: min(11rem, 37vw);
+    height: auto;
+
+    @include media-breakpoint-only(md) {
+      width: 8rem;
+    }
+  }
+
+  button#navbar-toggler {
+    color: var(--ds-header-icon-color);
+
+    &:hover, &:focus {
+      color: var(--ds-header-icon-color-hover);
+    }
+  }
+
 }

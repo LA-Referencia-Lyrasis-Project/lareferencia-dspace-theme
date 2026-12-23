@@ -1,7 +1,5 @@
-// Override or add CSS variables for your theme here
-
 :root {
-  //--ds-header-logo-height: 80px;
-  //--ds-header-icon-color: #{$link-color};
-  //--ds-header-icon-color-hover: #{darken($link-color, 15%)};
+  --ds-header-navbar-border-bottom-color: #{$highlight};
+  --ds-header-navbar-border-bottom-height: 5px;
+  --ds-header-height: 4rem;
 }
