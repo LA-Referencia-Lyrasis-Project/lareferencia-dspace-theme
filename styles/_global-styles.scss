@@ -7,6 +7,29 @@
   margin-top: 0;
 }
 
-.access-status-open-access-listelement-badge {
-  --bs-secondary-rgb: #{to-rgb($open-access)};
+.home-news-content a {
+  color: var(--ds-home-news-link-color);
+
+  &:hover {
+    color: var(--ds-home-news-link-hover-color);
+  }
+}
+
+// Badge backgrounds for Bootstrap variants.
+$dspace-badge-colors: (
+  primary: $primary,
+  secondary: $secondary,
+  success: $success,
+  info: $info,
+  dark: #43515f,
+);
+
+@each $variant, $color in $dspace-badge-colors {
+  .badge.bg-#{$variant} {
+    --bs-#{$variant}-rgb: #{to-rgb($color)};
+  }
+}
+
+.badge.access-status-open-access-listelement-badge {
+  --bs-secondary-rgb: #{to-rgb($success)};
 }

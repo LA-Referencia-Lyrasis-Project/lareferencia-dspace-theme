@@ -24,16 +24,19 @@ Edit [`styles/_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_
 
 | Variable | Default | Where it is used |
 | --- | --- | --- |
-| `$primary` | `#143e3d` | Primary buttons, footer background, and homepage banner background |
-| `$secondary` | `#04799c` | Secondary buttons |
+| `$primary` | `#3a5182` | Primary buttons and badges, footer background, and homepage banner background |
+| `$secondary` | `#04799c` | Secondary buttons and badges |
 | `$highlight` | `#04bab8` | Border below the navigation bar |
-| `$open-access` | `#086762` | Open Access badge background |
+| `$success` | `#148c72` | Success and Open Access badge backgrounds |
+| `$info` | `#1e6f90` | Links and info badges |
+
+Links and the remaining badge variants use the default DSpace theme colors.
 
 To change the homepage banner text color, edit `color` in [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).
 
 ## Change the homepage title and subtitle
 
-Open [`home-news.component.html`](app/home-page/home-news/home-news.component.html). In the `@else` block, edit the text inside `<h1>` for the title and inside `<p class="lead mb-0">` for the subtitle.
+Open the file for your language in [`assets/i18n/`](assets/i18n/). Edit `lareferencia.home-news.title` for the title and `lareferencia.home-news.subtitle` for the subtitle. The theme includes English, Spanish, Brazilian Portuguese, and European Portuguese. To add a language, use the same locale filename as DSpace Angular.
 
 When DSpace has homepage news configured for the current language in `dspace.cms.home-news`, that content takes precedence. Edit the configured homepage news if you want to change what visitors see in that language.
 
@@ -46,4 +49,10 @@ Commit and push the changes to the branch used by the theme checkout. Then run t
 ./dspace.sh rebuild frontend
 ```
 
-The first command downloads and registers the updated theme in the local DSpace Angular checkout. The second rebuilds and restarts the frontend container.
+The first command downloads and registers the updated theme in the local DSpace Angular checkout. The second merges the theme translations into the DSpace language files during the build and restarts the frontend container.
+
+For a build outside Docker, run this from the DSpace Angular checkout before building.
+
+```bash
+npm run merge-i18n -- -s src/themes/lareferencia-dspace-theme/assets/i18n
+```

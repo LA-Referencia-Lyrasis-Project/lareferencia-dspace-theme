@@ -18,15 +18,16 @@
 $primary: #3a5182;
 $secondary: #04799c;
 $highlight: #04bab8;
-$open-access: #148c72;
-// $success: $green !default;
-// $info: $cyan !default;
+$success: #148c72;
+$info: #1e6f90;
 // $warning: $yellow !default;
 // $danger: $red !default;
 // $light: $gray-100 !default;
 // $dark: $dark !default;
 //
-// $link-color: $info !default;
+$link-color: $info;
+$ds-breadcrumb-link-color: #154e66;
+$ds-home-news-link-color: #d2fc93;
 
 // Add new semantic colors here (you don't need to add existing semantic colors)
 @import '../../../styles/_variables.scss';
