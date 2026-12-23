@@ -1,0 +1,10 @@
+<section class="home-news-content py-4 py-sm-5 mb-4">
+  <div class="container">
+    @if (homeNewsMetadataValue$ | async; as homeNewsMetadataValue) {
+      <ds-markdown-viewer [value]="homeNewsMetadataValue"></ds-markdown-viewer>
+    } @else {
+      <h1 class="display-5 fw-semibold">Repositório LA Referencia</h1>
+      <p class="lead mb-0">Explore publicações e outros resultados de pesquisa em acesso aberto.</p>
+    }
+  </div>
+</section>

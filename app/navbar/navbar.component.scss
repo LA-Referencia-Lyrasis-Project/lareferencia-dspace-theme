@@ -1,0 +1,9 @@
+@import '../../../../app/navbar/navbar.component.scss';
+
+:host .lareferencia-navbar {
+  --ds-navbar-bg: #eaf5f3;
+  --ds-navbar-link-bg: #eaf5f3;
+  --ds-navbar-link-color: #143e3d;
+  --ds-navbar-link-bg-hover: #cfe9e4;
+  --ds-navbar-link-color-hover: #143e3d;
+}

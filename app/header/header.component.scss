@@ -1,0 +1,6 @@
+@import '../../../../app/header/header.component.scss';
+
+:host .navbar-brand .lareferencia-logo {
+  width: min(11rem, 37vw);
+  height: auto;
+}
