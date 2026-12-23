@@ -1,11 +1,49 @@
-# Tema LA Referencia para DSpace Angular 10
+# LA Referencia theme for DSpace Angular 10
 
-O tema personaliza o cabeçalho com a marca LA Referencia, a barra de navegação, o rodapé, o favicon e a seção `home-news` da página inicial. A seção inicial continua usando o texto configurado no DSpace quando ele está disponível.
+This theme customizes the header, navigation, footer, favicon, and homepage banner.
 
-Publique estes arquivos na raiz de um repositório Git chamado `lareferencia-dspace-theme`. Esse nome deve coincidir com a pasta do tema em `src/themes` e com o caminho dos seus assets.
+## Setup
 
-No projeto `lareferencia-dspace-docker`, configure `DSPACE_FRONTEND_THEME_REPO` no `.env` com a URL Git. Execute `./dspace.sh apply-theme` para copiar e registrar o tema no clone local. Para publicar a alteração na instalação Docker, execute `./dspace.sh rebuild frontend`.
+Keep the theme files at the root of a Git repository named `lareferencia-dspace-theme`. The repository name is used for the theme directory under `src/themes/` and for its asset URLs.
 
-## Cores do tema
+In the `lareferencia-dspace-docker` project, set `DSPACE_FRONTEND_THEME_REPO` in `.env` to the Git URL of the theme repository.
 
-Edite `styles/_theme_sass_variable_overrides.scss` para alterar as cores do tema. `$highlight` define a cor da borda abaixo da navbar e `$open-access` define a cor de fundo do selo de acesso aberto. Recompile o frontend para aplicar as mudanças.
+## Change the logo
+
+Replace [`assets/images/logo.png`](assets/images/logo.png) with your logo. If you change its filename or format, update the image's `src` in [`header.component.html`](app/header/header.component.html). Set the `width` and `height` attributes to match the new image's intrinsic dimensions and update the `alt` text to the name of your repository.
+
+If you want to change the displayed size, edit the `#header-logo` rule in [`header.component.scss`](app/header/header.component.scss).
+
+## Change the favicon
+
+Replace [`assets/images/favicons/favicon.ico`](assets/images/favicons/favicon.ico) with your icon. The deployment script also recognizes `favicon.png` and `favicon.svg` in the same directory and registers the icons it finds. To switch formats and use a single icon, keep only the desired favicon file there.
+
+## Change the colors
+
+Edit [`styles/_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overrides.scss).
+
+| Variable | Default | Where it is used |
+| --- | --- | --- |
+| `$primary` | `#143e3d` | Primary buttons, footer background, and homepage banner background |
+| `$secondary` | `#04799c` | Secondary buttons |
+| `$highlight` | `#04bab8` | Border below the navigation bar |
+| `$open-access` | `#086762` | Open Access badge background |
+
+To change the homepage banner text color, edit `color` in [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).
+
+## Change the homepage title and subtitle
+
+Open [`home-news.component.html`](app/home-page/home-news/home-news.component.html). In the `@else` block, edit the text inside `<h1>` for the title and inside `<p class="lead mb-0">` for the subtitle.
+
+When DSpace has homepage news configured for the current language in `dspace.cms.home-news`, that content takes precedence. Edit the configured homepage news if you want to change what visitors see in that language.
+
+## Apply your changes
+
+Commit and push the changes to the branch used by the theme checkout. Then run these commands from the `lareferencia-dspace-docker` directory.
+
+```bash
+./dspace.sh apply-theme
+./dspace.sh rebuild frontend
+```
+
+The first command downloads and registers the updated theme in the local DSpace Angular checkout. The second rebuilds and restarts the frontend container.

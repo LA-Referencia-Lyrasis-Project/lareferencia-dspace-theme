@@ -3,6 +3,10 @@
 // imports the base global style
 @import '../../../styles/_global-styles.scss';
 
+#main-content.my-cs:has(ds-home-page) {
+  margin-top: 0;
+}
+
 .access-status-open-access-listelement-badge {
   --bs-secondary-rgb: #{to-rgb($open-access)};
 }
