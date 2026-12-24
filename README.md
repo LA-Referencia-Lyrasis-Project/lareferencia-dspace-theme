@@ -2,11 +2,24 @@
 
 This theme customizes the header, navigation, footer, favicon, and homepage banner.
 
-## Setup
+## Install in a standalone DSpace Angular checkout
 
-Keep the theme files at the root of a Git repository named `lareferencia-dspace-theme`. The repository name is used for the theme directory under `src/themes/` and for its asset URLs.
+Place the theme files in `src/themes/lareferencia-dspace-theme/` inside your DSpace Angular checkout. Use that directory name because it is part of the theme's asset URLs.
 
-In the `lareferencia-dspace-docker` project, set `DSPACE_FRONTEND_THEME_REPO` in `.env` to the Git URL of the theme repository.
+From the DSpace Angular root, install the Angular project's dependencies and run the theme installer.
+
+```bash
+npm ci
+./src/themes/lareferencia-dspace-theme/install.sh
+```
+
+You can also run `./install.sh` from inside the theme directory. The installer registers the theme's components and CSS, merges its translations, and sets it as the default theme in each existing `config.yml`, `config.yaml`, or `config.*.yml` or `config.*.yaml` file under `config/`. It keeps any route-specific themes and registers the favicon in each configuration. If the checkout has no base config, it creates `config/config.yml`.
+
+Run the installer again after updating the theme, its translations, its favicon, or adding a configuration file. Start the frontend with `npm run start:dev` for development, or build it with `npm run build:prod` for production.
+
+## Install with lareferencia-dspace-docker
+
+In the `lareferencia-dspace-docker` project, set `DSPACE_FRONTEND_THEME_REPO` in `.env` to the Git URL of the theme repository. The repository must be named `lareferencia-dspace-theme` and contain the theme files at its root. Use the Docker commands in [Apply changes with Docker](#apply-changes-with-docker).
 
 ## Change the logo
 
@@ -16,7 +29,7 @@ If you want to change the displayed size, edit the `#header-logo` rule in [`head
 
 ## Change the favicon
 
-Replace [`assets/images/favicons/favicon.ico`](assets/images/favicons/favicon.ico) with your icon. The deployment script also recognizes `favicon.png` and `favicon.svg` in the same directory and registers the icons it finds. To switch formats and use a single icon, keep only the desired favicon file there.
+Replace [`assets/images/favicons/favicon.ico`](assets/images/favicons/favicon.ico) with your icon. Both installers also recognize `favicon.png` and `favicon.svg` in the same directory and registers the icons it finds. To switch formats and use a single icon, keep only the desired favicon file there.
 
 ## Change the colors
 
@@ -40,7 +53,7 @@ Open the file for your language in [`assets/i18n/`](assets/i18n/). Edit `larefer
 
 When DSpace has homepage news configured for the current language in `dspace.cms.home-news`, that content takes precedence. Edit the configured homepage news if you want to change what visitors see in that language.
 
-## Apply your changes
+## Apply changes with Docker
 
 Commit and push the changes to the branch used by the theme checkout. Then run these commands from the `lareferencia-dspace-docker` directory.
 
@@ -50,9 +63,3 @@ Commit and push the changes to the branch used by the theme checkout. Then run t
 ```
 
 The first command downloads and registers the updated theme in the local DSpace Angular checkout. The second merges the theme translations into the DSpace language files during the build and restarts the frontend container.
-
-For a build outside Docker, run this from the DSpace Angular checkout before building.
-
-```bash
-npm run merge-i18n -- -s src/themes/lareferencia-dspace-theme/assets/i18n
-```
