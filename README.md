@@ -4,62 +4,82 @@ This theme customizes the header, navigation, footer, favicon, and homepage bann
 
 ## Install in a standalone DSpace Angular checkout
 
-Place the theme files in `src/themes/lareferencia-dspace-theme/` inside your DSpace Angular checkout. Use that directory name because it is part of the theme's asset URLs.
-
-From the DSpace Angular root, install the Angular project's dependencies and run the theme installer.
+From the root of your `dspace-angular` checkout, use the Node.js version required by its `package.json` and run the commands below.
 
 ```bash
 npm ci
-./src/themes/lareferencia-dspace-theme/install.sh
+cd src/themes
+git clone https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-theme.git
+cd lareferencia-dspace-theme
+./install.sh
 ```
 
-You can also run `./install.sh` from inside the theme directory. The installer registers the theme's components and CSS, merges its translations, and sets it as the default theme in each existing `config.yml`, `config.yaml`, or `config.*.yml` or `config.*.yaml` file under `config/`. It keeps any route-specific themes and registers the favicon in each configuration. If the checkout has no base config, it creates `config/config.yml`.
+Keep the directory name `lareferencia-dspace-theme` because the installer and asset URLs use it. The installer registers the theme's components and stylesheet, merges translations into the matching DSpace catalogs, and sets the default theme and favicon in the YAML files under `config/`. It preserves route-specific themes and creates `config/config.yml` if the checkout has no base config.
 
-Run the installer again after updating the theme, its translations, its favicon, or adding a configuration file. Start the frontend with `npm run start:dev` for development, or build it with `npm run build:prod` for production.
+Return to the DSpace Angular root and start the development frontend.
+
+```bash
+cd ../../..
+npm run start:dev
+```
+
+For a production build, run `npm run build:prod` from the DSpace Angular root.
 
 ## Install with lareferencia-dspace-docker
 
-In the `lareferencia-dspace-docker` project, set `DSPACE_FRONTEND_THEME_REPO` in `.env` to the Git URL of the theme repository. The repository must be named `lareferencia-dspace-theme` and contain the theme files at its root. Use the Docker commands in [Apply changes with Docker](#apply-changes-with-docker).
+In your `lareferencia-dspace-docker` checkout, set the theme repository in `.env`.
 
-## Change the logo
+```dotenv
+DSPACE_FRONTEND_THEME_REPO=https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-theme.git
+```
 
-Replace [`assets/images/logo.png`](assets/images/logo.png) with your logo. If you change its filename or format, update the image's `src` in [`header.component.html`](app/header/header.component.html). Set the `width` and `height` attributes to match the new image's intrinsic dimensions and update the `alt` text to the name of your repository.
+If you use a fork, keep the repository name `lareferencia-dspace-theme` and the theme files at its root.
 
-If you want to change the displayed size, edit the `#header-logo` rule in [`header.component.scss`](app/header/header.component.scss).
-
-## Change the favicon
-
-Replace [`assets/images/favicons/favicon.ico`](assets/images/favicons/favicon.ico) with your icon. Both installers also recognize `favicon.png` and `favicon.svg` in the same directory and registers the icons it finds. To switch formats and use a single icon, keep only the desired favicon file there.
-
-## Change the colors
-
-Edit [`styles/_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overrides.scss).
-
-| Variable | Default | Where it is used |
-| --- | --- | --- |
-| `$primary` | `#3a5182` | Primary buttons and badges, footer background, and homepage banner background |
-| `$secondary` | `#04799c` | Secondary buttons and badges |
-| `$highlight` | `#04bab8` | Border below the navigation bar |
-| `$success` | `#148c72` | Success and Open Access badge backgrounds |
-| `$info` | `#1e6f90` | Links and info badges |
-
-Links and the remaining badge variants use the default DSpace theme colors.
-
-To change the homepage banner text color, edit `color` in [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).
-
-## Change the homepage title and subtitle
-
-Open the file for your language in [`assets/i18n/`](assets/i18n/). Edit `lareferencia.home-news.title` for the title and `lareferencia.home-news.subtitle` for the subtitle. The theme includes English, Spanish, Brazilian Portuguese, and European Portuguese. To add a language, use the same locale filename as DSpace Angular.
-
-When DSpace has homepage news configured for the current language in `dspace.cms.home-news`, that content takes precedence. Edit the configured homepage news if you want to change what visitors see in that language.
-
-## Apply changes with Docker
-
-Commit and push the changes to the branch used by the theme checkout. Then run these commands from the `lareferencia-dspace-docker` directory.
+From the Docker project root, run the following commands. The theme installer requires Python 3.9 or later on the host.
 
 ```bash
 ./dspace.sh apply-theme
 ./dspace.sh rebuild frontend
 ```
 
-The first command downloads and registers the updated theme in the local DSpace Angular checkout. The second merges the theme translations into the DSpace language files during the build and restarts the frontend container.
+Run `apply-theme` once to clone the theme into the Docker project, copy it into `dspace-angular/src/themes/`, and register it in the frontend. Subsequent runs display `lareferencia-dspace-theme is already installed.` The `rebuild frontend` command rebuilds and recreates the frontend container with the local theme and its translations.
+
+## Customize the theme
+
+- **Standalone** — Edit the local theme in `dspace-angular/src/themes/lareferencia-dspace-theme/`. Rebuild the dspace-angular and restart the frontend server.
+- **Docker** — Edit the local theme in `lareferencia-dspace-docker/dspace-angular/src/themes/lareferencia-dspace-theme/` and run `./dspace.sh rebuild frontend` from the Docker project root.
+
+The asset and style paths below are relative to your local theme directory.
+
+### Favicon
+
+Replace [`favicon.ico`](assets/images/favicons/favicon.ico) in `assets/images/favicons/`. If you switch to `favicon.png` or `favicon.svg` after installation, update the favicon's `href` and `type` under the theme's `headTags` in the active DSpace Angular YAML config.
+
+### Logo
+
+Replace [`logo.png`](assets/images/logo.png) in `assets/images/`. In [`header.component.html`](app/header/header.component.html), set the image's `width` and `height` to its intrinsic dimensions and set `alt` to your repository name. If you change the filename or format, update `src` in the same file. To change the displayed size, edit the `#header-logo` rule in [`header.component.scss`](app/header/header.component.scss).
+
+### Homepage title and subtitle
+
+For a standalone installation, edit the JSON5 language catalogs in `dspace-angular/src/assets/i18n/`. For Docker, edit the theme's catalogs in [`assets/i18n/`](assets/i18n/), which are merged during the frontend build. The theme includes `en.json5`, `es.json5`, `pt-BR.json5`, and `pt-PT.json5`.
+
+- `lareferencia.home-news.title` sets the homepage banner title.
+- `lareferencia.home-news.subtitle` sets the text below the title.
+
+If DSpace has homepage news configured through `dspace.cms.home-news` for the current language, that content takes precedence. Edit the configured homepage news to change what visitors see in that language.
+
+### Colors
+
+Edit [`_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overrides.scss).
+
+| Variable | Theme value | Where it is used |
+| --- | --- | --- |
+| `$primary` | `#3a5182` | Primary buttons and badges, footer, and homepage banner background |
+| `$secondary` | `#04799c` | Secondary buttons and badges |
+| `$highlight` | `#04bab8` | Border below the navigation bar |
+| `$success` | `#148c72` | Success and Open Access badge backgrounds |
+| `$info` | `#1e6f90` | Info buttons and badges |
+| `$link-color` | `#205081` | Standard links |
+| `$ds-breadcrumb-link-color` | `$link-color` | Breadcrumb links |
+
+The commented declarations show the Bootstrap and DSpace defaults inherited by the theme. Uncomment and edit a declaration to override its value. For the homepage banner text color, edit the `color` property in [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).

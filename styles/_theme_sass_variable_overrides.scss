@@ -1,36 +1,41 @@
-// DSpace works with CSS variables for its own components, and has a mapping of all bootstrap Sass
-// variables to CSS equivalents (see src/styles/_bootstrap_variables_mapping.scss). However Bootstrap
-// still uses Sass variables internally. So if you want to override bootstrap (or other sass
-// variables) you can do so here. Their CSS counterparts will include the changes you make here
-
-// $font-family-sans-serif:      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji" !default;
-//
-// $gray-700: #495057 !default;  // Bootstrap $gray-700
-// $gray-100: #f8f9fa !default;  //           $gray-100
-//
-// $blue:   #2B4E72 !default;
-// $green:  #94BA65 !default;
-// $cyan:   #006666 !default;
-// $yellow: #ec9433 !default;
-// $red:    #CF4444 !default;
-// $dark:   darken($blue, 17%) !default;
-//
+// EN — LA Referencia theme overrides for Bootstrap and DSpace.
+// ES — Ajustes del tema de LA Referencia para Bootstrap y DSpace.
+// PT — Ajustes do tema da LA Referencia para Bootstrap e DSpace.
 $primary: #3a5182;
 $secondary: #04799c;
 $highlight: #04bab8;
 $success: #148c72;
 $info: #1e6f90;
-// $warning: $yellow !default;
-// $danger: $red !default;
-// $light: $gray-100 !default;
-// $dark: $dark !default;
-//
-$link-color: $info;
-$ds-breadcrumb-link-color: #154e66;
-$ds-home-news-link-color: #d2fc93;
 
-// Add new semantic colors here (you don't need to add existing semantic colors)
-@import '../../../styles/_variables.scss';
-$theme-custom-semantic-colors: (
-);
-$theme-colors: map-merge($theme-colors, $theme-custom-semantic-colors);
+// EN — Breadcrumb links use the same color as standard links.
+// ES — Los enlaces de la ruta de navegación usan el mismo color que los enlaces generales.
+// PT — Os links da trilha de navegação usam a mesma cor dos links gerais.
+$link-color: #205081;
+$ds-breadcrumb-link-color: $link-color;
+
+// EN — The commented declarations show the defaults this theme inherits.
+//      Uncomment and edit any declaration to override it.
+// ES — Las declaraciones comentadas muestran los valores predeterminados que hereda este tema.
+//      Descomenta y edita cualquier declaración para personalizarla.
+// PT — As declarações comentadas mostram os valores padrão que este tema herda.
+//      Descomente e edite qualquer declaração para personalizá-la.
+
+
+// $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+//   "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji",
+//   "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+// $gray-700: #495057;
+// $gray-100: #f8f9fa;
+// $blue: #0d6efd;
+// $green: #198754;
+// $cyan: #0dcaf0;
+// $yellow: #ffc107;
+// $red: #dc3545;
+
+// EN — DSpace sets these semantic colors independently of the Bootstrap palette.
+// ES — DSpace define estos colores semánticos de forma independiente de la paleta de Bootstrap.
+// PT — O DSpace define estas cores semânticas independentemente da paleta do Bootstrap.
+// $warning: #ec9433;
+// $danger: #cf4444;
+// $light: #f8f9fa;
+// $dark: darken(#2b4e72, 17%);
