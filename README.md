@@ -2,6 +2,8 @@
 
 This theme customizes the header, navigation, footer, favicon, and homepage banner.
 
+[Español](README.es.md) · [Português (Brasil)](README.pt-BR.md)
+
 ## Install in a standalone DSpace Angular checkout
 
 From the root of your `dspace-angular` checkout, use the Node.js version required by its `package.json` and run the commands below.
@@ -42,7 +44,7 @@ From the Docker project root, run the following commands. The theme installer re
 ./dspace.sh rebuild frontend
 ```
 
-Run `apply-theme` once to clone the theme into the Docker project, copy it into `dspace-angular/src/themes/`, and register it in the frontend. Subsequent runs display `lareferencia-dspace-theme is already installed.` The `rebuild frontend` command rebuilds and recreates the frontend container with the local theme and its translations.
+Run `apply-theme` once to clone the theme into the Docker project, copy it into `dspace-angular/src/themes/`, and register it in the frontend. The `rebuild frontend` command rebuilds and recreates the frontend container with the local theme and its translations.
 
 ## Customize the theme
 
