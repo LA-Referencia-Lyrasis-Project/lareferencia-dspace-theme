@@ -48,6 +48,8 @@ Ejecuta `apply-theme` una sola vez para clonar el tema en el proyecto Docker, co
 
 ## Personalización del tema
 
+Después de instalar o aplicar el tema, realiza los cambios en `dspace-angular/src/themes/lareferencia-dspace-theme/` dentro de la copia de DSpace Angular que estés utilizando.
+
 - **Instalación independiente** — Edita el tema local en `dspace-angular/src/themes/lareferencia-dspace-theme/`. Vuelve a compilar dspace-angular y reinicia el servidor del frontend.
 - **Docker** — Edita el tema local en `lareferencia-dspace-docker/dspace-angular/src/themes/lareferencia-dspace-theme/` y ejecuta `./dspace.sh rebuild frontend` desde la raíz del proyecto Docker.
 
@@ -69,6 +71,10 @@ En una instalación independiente, edita los catálogos de idioma JSON5 en `dspa
 - `lareferencia.home-news.subtitle` define el texto que aparece debajo del título.
 
 Si DSpace tiene noticias para la página de inicio configuradas mediante `dspace.cms.home-news` en el idioma actual, ese contenido tiene prioridad. Edita las noticias configuradas para cambiar lo que ven los visitantes en ese idioma.
+
+### Tipografía
+
+Para cambiar la fuente, descomenta `$font-family-sans-serif` en [`_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overrides.scss) y define la familia tipográfica y las fuentes alternativas que desees. Vuelve a compilar el frontend para aplicar el cambio.
 
 ### Colores
 
