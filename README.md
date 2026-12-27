@@ -29,7 +29,7 @@ For a production build, run `npm run build:prod` from the DSpace Angular root.
 
 ## Install with lareferencia-dspace-docker
 
-In your `lareferencia-dspace-docker` checkout, set the theme repository in `.env`.
+In your [lareferencia-dspace-docker](https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-docker) checkout, set the theme repository in `.env`.
 
 ```dotenv
 DSPACE_FRONTEND_THEME_REPO=https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-theme.git
