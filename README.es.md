@@ -29,7 +29,7 @@ Para compilar en modo de producción, ejecuta `npm run build:prod` desde la raí
 
 ## Instalación con lareferencia-dspace-docker
 
-En tu copia de `lareferencia-dspace-docker`, configura el repositorio del tema en `.env`.
+En tu copia de [lareferencia-dspace-docker](https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-docker), configura el repositorio del tema en `.env`.
 
 ```dotenv
 DSPACE_FRONTEND_THEME_REPO=https://github.com/LA-Referencia-Lyrasis-Project/lareferencia-dspace-theme.git
