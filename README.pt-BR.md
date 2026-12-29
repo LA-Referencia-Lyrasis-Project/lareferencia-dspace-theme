@@ -82,12 +82,13 @@ Edite [`_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overri
 
 | Variável | Valor do tema | Onde é usada |
 | --- | --- | --- |
-| `$primary` | `#3a5182` | Botões e selos primários, rodapé e fundo do banner da página inicial |
+| `$primary` | `#3a5182` | Botões e selos primários e fundo do banner da página inicial |
 | `$secondary` | `#04799c` | Botões e selos secundários |
 | `$highlight` | `#04bab8` | Borda inferior da barra de navegação |
 | `$success` | `#148c72` | Fundo dos selos de sucesso e de acesso aberto |
 | `$info` | `#1e6f90` | Botões e selos informativos |
 | `$link-color` | `#205081` | Links gerais |
 | `$ds-breadcrumb-link-color` | `$link-color` | Links da trilha de navegação |
+| `$footer-background-color` | `#43515f` | Fundo do rodapé |
 
 As declarações comentadas mostram os valores padrão do Bootstrap e do DSpace que o tema herda. Para personalizar um valor, descomente e edite a declaração correspondente. Para mudar a cor do texto do banner da página inicial, edite a propriedade `color` em [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).

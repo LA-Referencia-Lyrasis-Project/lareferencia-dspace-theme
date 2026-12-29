@@ -82,12 +82,13 @@ Edit [`_theme_sass_variable_overrides.scss`](styles/_theme_sass_variable_overrid
 
 | Variable | Theme value | Where it is used |
 | --- | --- | --- |
-| `$primary` | `#3a5182` | Primary buttons and badges, footer, and homepage banner background |
+| `$primary` | `#3a5182` | Primary buttons and badges and homepage banner background |
 | `$secondary` | `#04799c` | Secondary buttons and badges |
 | `$highlight` | `#04bab8` | Border below the navigation bar |
 | `$success` | `#148c72` | Success and Open Access badge backgrounds |
 | `$info` | `#1e6f90` | Info buttons and badges |
 | `$link-color` | `#205081` | Standard links |
 | `$ds-breadcrumb-link-color` | `$link-color` | Breadcrumb links |
+| `$footer-background-color` | `#43515f` | Footer background |
 
 The commented declarations show the Bootstrap and DSpace defaults inherited by the theme. Uncomment and edit a declaration to override its value. For the homepage banner text color, edit the `color` property in [`home-news.component.scss`](app/home-page/home-news/home-news.component.scss).

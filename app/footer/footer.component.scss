@@ -1,5 +1,5 @@
 @import '../../../../app/footer/footer.component.scss';
 
 :host .lareferencia-footer {
-  --ds-footer-bg: var(--bs-primary);
+  --ds-footer-bg: var(--ds-theme-footer-bg);
 }
